@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UIT SQL Master — Luyện & Chấm SQL Theo Dạng Đề Thi CSDL (2022–2026)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script src="./vendor/tailwindcss.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Consolas', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; overflow: hidden; font-family: 'Inter', system-ui, sans-serif; }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.6); }
+    .resizer-h { cursor: col-resize; transition: background-color 0.15s; }
+    .resizer-h:hover, .resizer-h.active { background-color: #3b82f6 !important; }
+    .resizer-v { cursor: row-resize; transition: background-color 0.15s; }
+    .resizer-v:hover, .resizer-v.active { background-color: #3b82f6 !important; }
+  </style>
+
+  <!-- Core Local Libraries (Offline-Ready) -->
+  <script src="./vendor/sql-wasm.js"></script>
+  <script src="./vendor/react.production.min.js"></script>
+  <script src="./vendor/react-dom.production.min.js"></script>
+  <script src="./vendor/htm.umd.js"></script>
+
+  <!-- Monaco Editor AMD Loader (Graceful fallback if offline) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.2/min/vs/loader.min.js" async></script>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased selection:bg-blue-500/30">
+  <div id="root">
+    <div style="height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:#020617;color:#e2e8f0;">
+      <div style="width:36px;height:36px;border:3px solid #334155;border-top-color:#3b82f6;border-radius:50%;animation:spin 0.8s linear infinite;"></div>
+      <div style="font-size:14px;color:#94a3b8;">Đang khởi động UIT SQL Master & SQLite WebAssembly...</div>
+    </div>
+    <style>@keyframes spin { to { transform: rotate(360deg); } }</style>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
