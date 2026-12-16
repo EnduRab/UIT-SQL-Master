@@ -19,7 +19,7 @@ export const FINAL_SELECT_22_24_QUESTIONS = [
     title: 'Khách hàng sinh năm 1980–1985 mua trả góp căn hộ vào ngày 1/2/2023',
     prompt:
       "Tìm thông tin những khách hàng (MAKH, TENKH, DIACHI) có năm sinh từ 1980 đến 1985 đã mua trả góp căn hộ vào ngày '1/2/2023' (NGAYMUA).",
-    starterSql: `SELECT DISTINCT kh.MAKH, kh.TENKH, kh.DIACHI\nFROM KHACHHANG kh\nJOIN TRAGOP tg ON kh.MAKH = tg.MAKH\n-- Lọc năm sinh và ngày mua...\n`,
+    starterSql: '',
     solutionSql: `SELECT DISTINCT kh.MAKH, kh.TENKH, kh.DIACHI
 FROM KHACHHANG kh
 JOIN TRAGOP tg ON kh.MAKH = tg.MAKH
@@ -41,7 +41,7 @@ WHERE YEAR(kh.NGAYSINH) BETWEEN 1980 AND 1985
     title: 'Khách hàng mua trả góp căn hộ diện tích > 80m² (Sắp xếp tên giảm dần)',
     prompt:
       'Liệt kê thông tin các khách hàng (TENKH, DIACHI) mua trả góp căn hộ có diện tích trên 80m². Kết quả xuất ra theo tên khách hàng có thứ tự giảm dần.',
-    starterSql: `SELECT DISTINCT kh.TENKH, kh.DIACHI\nFROM KHACHHANG kh\n-- Kết TRAGOP và CANHO, lọc DIENTICH > 80, ORDER BY TENKH DESC...\n`,
+    starterSql: '',
     solutionSql: `SELECT DISTINCT kh.TENKH, kh.DIACHI
 FROM KHACHHANG kh
 JOIN TRAGOP tg ON kh.MAKH = tg.MAKH
@@ -64,7 +64,7 @@ ORDER BY kh.TENKH DESC;`,
     title: 'Thống kê số lượng căn hộ trong từng loại căn hộ',
     prompt:
       'Liệt kê mã loại căn hộ (MALCH), tên loại căn hộ (TENLCH) và số lượng căn hộ trong từng loại căn hộ.',
-    starterSql: `SELECT lch.MALCH, lch.TENLCH, COUNT(ch.MACH) AS SoLuongCanHo\nFROM LOAICH lch\nLEFT JOIN CANHO ch ON lch.MALCH = ch.MALCH\nGROUP BY lch.MALCH, lch.TENLCH;`,
+    starterSql: '',
     solutionSql: `SELECT lch.MALCH, lch.TENLCH, COUNT(ch.MACH) AS SoLuongCanHo
 FROM LOAICH lch
 LEFT JOIN CANHO ch ON lch.MALCH = ch.MALCH
@@ -85,7 +85,7 @@ GROUP BY lch.MALCH, lch.TENLCH;`,
     title: "Phép Hiệu: Khách hàng trả góp nhóm 'cao cấp' nhưng không trả góp nhóm 'trung cấp'",
     prompt:
       "Cho biết khách hàng (MAKH, TENKH) đang trả góp nhóm chung cư (NHOMCC) 'cao cấp' nhưng không trả góp nhóm chung cư 'trung cấp'.",
-    starterSql: `-- Dùng EXCEPT giữa tập KH trả góp 'cao cấp' và tập KH trả góp 'trung cấp'\n`,
+    starterSql: '',
     solutionSql: `SELECT kh.MAKH, kh.TENKH
 FROM KHACHHANG kh
 JOIN TRAGOP tg ON kh.MAKH = tg.MAKH
@@ -115,7 +115,7 @@ WHERE lch.NHOMCC = N'trung cấp';`,
     title: "Phép chia: Khách hàng mua trả góp TẤT CẢ căn hộ 'penthouse' của nhóm 'cao cấp'",
     prompt:
       "Tìm khách hàng (TENKH) đã mua trả góp tất cả các căn hộ loại 'penthouse' của nhóm chung cư 'cao cấp'.",
-    starterSql: `SELECT kh.TENKH\nFROM KHACHHANG kh\nWHERE NOT EXISTS (\n    -- Căn hộ penthouse nhóm cao cấp mà kh chưa mua trả góp\n);`,
+    starterSql: '',
     solutionSql: `SELECT kh.TENKH
 FROM KHACHHANG kh
 WHERE EXISTS (
@@ -151,7 +151,7 @@ AND NOT EXISTS (
     title: "Năm 2022, loại căn hộ nhóm 'cao cấp' có số lượt bán trả góp nhiều hơn 10",
     prompt:
       "Trong năm 2022, loại căn hộ nào (MALCH, TENLCH) thuộc nhóm chung cư 'cao cấp' có số lượt bán trả góp nhiều hơn 10.",
-    starterSql: `SELECT lch.MALCH, lch.TENLCH\nFROM LOAICH lch\n-- Kết CANHO, TRAGOP, lọc năm 2022, nhóm 'cao cấp' và HAVING COUNT > 10...\n`,
+    starterSql: '',
     solutionSql: `SELECT lch.MALCH, lch.TENLCH
 FROM LOAICH lch
 JOIN CANHO ch ON lch.MALCH = ch.MALCH
@@ -178,7 +178,7 @@ HAVING COUNT(tg.MATG) > 10;`,
     title: "Căn hộ loại 'shophouse' có giá bán từ 1.500.000 đến 2.000.000 đồng",
     prompt:
       "Tìm các căn hộ (MACH, TENCH) thuộc loại 'shophouse' (TENLCH) có giá bán (GIA) từ 1.500.000 đồng đến 2.000.000 đồng.",
-    starterSql: `SELECT ch.MACH, ch.TENCH\nFROM CANHO ch\nJOIN LOAICH lch ON ch.MALCH = lch.MALCH\n-- Lọc TENLCH và GIA...\n`,
+    starterSql: '',
     solutionSql: `SELECT ch.MACH, ch.TENCH
 FROM CANHO ch
 JOIN LOAICH lch ON ch.MALCH = lch.MALCH
@@ -200,7 +200,7 @@ WHERE lch.TENLCH = N'shophouse'
     title: 'Căn hộ trả góp kỳ hạn lớn hơn 120 tháng (Sắp xếp kỳ hạn giảm dần)',
     prompt:
       'Liệt kê những căn hộ (TENCH, MALCH) thực hiện trả góp trong kỳ hạn lớn hơn 120 tháng? Kết quả trả về sắp xếp theo thứ tự kỳ hạn giảm dần.',
-    starterSql: `SELECT ch.TENCH, ch.MALCH\nFROM CANHO ch\n-- Kết TRAGOP và HINHTHUCTG, lọc KYHAN > 120, ORDER BY KYHAN DESC...\n`,
+    starterSql: '',
     solutionSql: `SELECT ch.TENCH, ch.MALCH
 FROM CANHO ch
 JOIN TRAGOP tg ON ch.MACH = tg.MACH
@@ -224,7 +224,7 @@ ORDER BY MAX(ht.KYHAN) DESC;`,
     title: 'Thống kê số lượng căn hộ trả góp trong từng hình thức trả góp',
     prompt:
       'Liệt kê mã hình thức trả góp (MAHT), tên hình thức trả góp (TENHT) và số lượng căn hộ trả góp trong từng hình thức trả góp.',
-    starterSql: `SELECT ht.MAHT, ht.TENHT, COUNT(tg.MACH) AS SoLuong\nFROM HINHTHUCTG ht\nLEFT JOIN TRAGOP tg ON ht.MAHT = tg.MAHT\nGROUP BY ht.MAHT, ht.TENHT;`,
+    starterSql: '',
     solutionSql: `SELECT ht.MAHT, ht.TENHT, COUNT(tg.MACH) AS SoLuong
 FROM HINHTHUCTG ht
 LEFT JOIN TRAGOP tg ON ht.MAHT = tg.MAHT
@@ -245,7 +245,7 @@ GROUP BY ht.MAHT, ht.TENHT;`,
     title: "Phép Giao: Khách hàng đang trả góp CẢ loại 'penthouse' và loại 'duplex'",
     prompt:
       "Cho biết khách hàng (MAKH, TENKH) đang trả góp tên loại căn hộ là (TENLCH) 'penthouse' và tên loại căn hộ là 'duplex'.",
-    starterSql: `-- Dùng INTERSECT giữa tập KH trả góp 'penthouse' và tập KH trả góp 'duplex'\n`,
+    starterSql: '',
     solutionSql: `SELECT kh.MAKH, kh.TENKH
 FROM KHACHHANG kh
 JOIN TRAGOP tg ON kh.MAKH = tg.MAKH
@@ -275,7 +275,7 @@ WHERE lch.TENLCH = N'duplex';`,
     title: "Phép chia: Khách hàng mua trả góp TẤT CẢ căn hộ loại 'duplex' nhóm 'cao cấp'",
     prompt:
       'Tìm khách hàng (TENKH) đã mua trả góp tất cả các căn hộ loại duplex của nhóm chung cư cao cấp.',
-    starterSql: `SELECT kh.TENKH\nFROM KHACHHANG kh\nWHERE NOT EXISTS (\n    -- Căn hộ duplex nhóm cao cấp mà kh chưa mua trả góp\n);`,
+    starterSql: '',
     solutionSql: `SELECT kh.TENKH
 FROM KHACHHANG kh
 WHERE EXISTS (
@@ -311,7 +311,7 @@ AND NOT EXISTS (
     title: 'Năm 2019, khách hàng có tổng tiền trả trước cho căn hộ 4 phòng > 900.000.000',
     prompt:
       'Trong năm 2019, khách hàng nào (MAKH, TENKH) có tổng tiền phải trả trước cho việc mua trả góp căn hộ 4 phòng là lớn hơn 900.000.000.',
-    starterSql: `SELECT kh.MAKH, kh.TENKH\nFROM KHACHHANG kh\n-- Kết TRAGOP và CANHO, lọc năm 2019, SOPHONG = 4 và HAVING SUM(SOTIENTT) > 900000000...\n`,
+    starterSql: '',
     solutionSql: `SELECT kh.MAKH, kh.TENKH
 FROM KHACHHANG kh
 JOIN TRAGOP tg ON kh.MAKH = tg.MAKH
@@ -338,7 +338,7 @@ HAVING SUM(tg.SOTIENTT) > 900000000;`,
     title: "Nhân viên thuộc phòng có nhiệm vụ 'Nghiên cứu' (Sắp xếp MaNV giảm dần)",
     prompt:
       "Liệt kê nhân viên (MaNV, HoTen) và tên phòng (TenPhong) của phòng có nhiệm vụ là 'Nghiên cứu'. Sắp xếp kết quả trả về giảm dần theo mã nhân viên.",
-    starterSql: `SELECT nv.MaNV, nv.HoTen, ph.TenPhong\nFROM NHANVIEN nv\nJOIN PHONG ph ON nv.MaPhong = ph.MaPhong\n-- Lọc NhiemVu và ORDER BY MaNV DESC...\n`,
+    starterSql: '',
     solutionSql: `SELECT nv.MaNV, nv.HoTen, ph.TenPhong
 FROM NHANVIEN nv
 JOIN PHONG ph ON nv.MaPhong = ph.MaPhong
@@ -360,7 +360,7 @@ ORDER BY nv.MaNV DESC;`,
     title: "Nhân viên và loại đề tài tham gia năm 2023 với vai trò 'chủ nhiệm'",
     prompt:
       "Liệt kê nhân viên (MaNV, HoTen) và loại đề tài (LoaiDT) mà nhân viên đã tham gia trong năm 2023 (NgayBD) với vai trò là 'chủ nhiệm' đề tài.",
-    starterSql: `SELECT DISTINCT nv.MaNV, nv.HoTen, dt.LoaiDT\nFROM NHANVIEN nv\n-- Kết THAMGIADT và DETAI...\n`,
+    starterSql: '',
     solutionSql: `SELECT DISTINCT nv.MaNV, nv.HoTen, dt.LoaiDT
 FROM NHANVIEN nv
 JOIN THAMGIADT tg ON nv.MaNV = tg.MaNV
@@ -383,7 +383,7 @@ WHERE YEAR(dt.NgayBD) = 2023
     title: "Phép Hiệu: Nhân viên đã công bố bài báo nhưng KHÔNG phải 'tác giả chính' của bất kỳ bài nào",
     prompt:
       "Cho biết các nhân viên (MaNV, HoTen) đã công bố bài báo khoa học nhưng không phải là 'tác giả chính' của bất kỳ bài báo khoa học nào.",
-    starterSql: `-- Tập nhân viên có trong CONGBOBB trừ đi tập nhân viên từng có VaiTroBB = N'tác giả chính'\n`,
+    starterSql: '',
     solutionSql: `SELECT nv.MaNV, nv.HoTen
 FROM NHANVIEN nv
 JOIN CONGBOBB cb ON nv.MaNV = cb.MaNV
@@ -408,7 +408,7 @@ WHERE cb.VaiTroBB = N'tác giả chính';`,
     title: 'Liệt kê mã đề tài, tên đề tài cùng số lượng bài báo được công bố năm 2023',
     prompt:
       'Liệt kê mã đề tài, tên đề tài cùng với số lượng bài báo khoa học của các đề tài này được công bố trong năm 2023 (NgayCB).',
-    starterSql: `SELECT dt.MaDT, dt.TenDT, COUNT(bb.MaBB) AS SoLuongBB\nFROM DETAI dt\nLEFT JOIN BAIBAOKH bb ON dt.MaDT = bb.MaDT AND YEAR(bb.NgayCB) = 2023\nGROUP BY dt.MaDT, dt.TenDT;`,
+    starterSql: '',
     solutionSql: `SELECT dt.MaDT, dt.TenDT, COUNT(bb.MaBB) AS SoLuongBB
 FROM DETAI dt
 LEFT JOIN BAIBAOKH bb
@@ -431,7 +431,7 @@ GROUP BY dt.MaDT, dt.TenDT;`,
     title: "Phép chia: Nhân viên công bố TẤT CẢ bài báo trên 'tạp chí quốc tế' của đề tài 'DT01'",
     prompt:
       "Tìm nhân viên (HOTEN) đã công bố tất cả các bài báo khoa học trên 'tạp chí quốc tế' của đề tài có mã đề tài 'DT01'.",
-    starterSql: `SELECT nv.HoTen\nFROM NHANVIEN nv\nWHERE NOT EXISTS (\n    -- Bài báo tạp chí quốc tế của DT01 mà nv chưa tham gia công bố\n);`,
+    starterSql: '',
     solutionSql: `SELECT nv.HoTen
 FROM NHANVIEN nv
 WHERE EXISTS (
@@ -465,7 +465,7 @@ AND NOT EXISTS (
     title: 'Cực trị theo từng nhóm: Với mỗi phòng, tìm nhân viên tham gia ít đề tài nhất',
     prompt:
       'Với mỗi phòng, tìm nhân viên (MaNV, HoTen) tham gia ít đề tài nhất.',
-    starterSql: `-- Gợi ý: Dùng LEFT JOIN NHANVIEN với THAMGIADT + RANK() OVER (PARTITION BY MaPhong ORDER BY COUNT(MaDT) ASC) hoặc Subquery tương quan\n`,
+    starterSql: '',
     solutionSql: `SELECT MaNV, HoTen
 FROM (
     SELECT nv.MaNV, nv.HoTen, nv.MaPhong,
@@ -493,7 +493,7 @@ WHERE rnk = 1;`,
     title: "Nhân viên và mã đề tài tham gia với vai trò 'chủ nhiệm' (Sắp xếp MaNV tăng dần)",
     prompt:
       "Liệt kê nhân viên (MaNV, HoTen) và mã đề tài (MaDT) mà nhân viên đã tham gia với vai trò là 'chủ nhiệm' đề tài. Sắp xếp kết quả trả về tăng dần theo mã nhân viên.",
-    starterSql: `SELECT nv.MaNV, nv.HoTen, tg.MaDT\nFROM NHANVIEN nv\nJOIN THAMGIADT tg ON nv.MaNV = tg.MaNV\n-- Lọc VaiTroDT và ORDER BY...\n`,
+    starterSql: '',
     solutionSql: `SELECT nv.MaNV, nv.HoTen, tg.MaDT
 FROM NHANVIEN nv
 JOIN THAMGIADT tg ON nv.MaNV = tg.MaNV
@@ -515,7 +515,7 @@ ORDER BY nv.MaNV ASC;`,
     title: "Nhân viên và hạng bài báo công bố ở 'tạp chí quốc tế' với vai trò 'tác giả chính'",
     prompt:
       "Liệt kê nhân viên (MaNV, HoTen) và hạng bài báo (Hang) mà nhân viên đã công bố ở các 'tạp chí quốc tế' với vai trò là 'tác giả chính' bài báo.",
-    starterSql: `SELECT DISTINCT nv.MaNV, nv.HoTen, bb.Hang\nFROM NHANVIEN nv\n-- Kết CONGBOBB và BAIBAOKH...\n`,
+    starterSql: '',
     solutionSql: `SELECT DISTINCT nv.MaNV, nv.HoTen, bb.Hang
 FROM NHANVIEN nv
 JOIN CONGBOBB cb ON nv.MaNV = cb.MaNV
@@ -538,7 +538,7 @@ WHERE bb.LoaiBB = N'tạp chí quốc tế'
     title: "Phép Giao có ràng buộc: Vừa là 'tác giả chính' 1 bài báo, vừa là 'đồng tác giả' 1 bài báo KHÁC",
     prompt:
       "Cho biết các nhân viên (MaNV, HoTen) vừa là 'tác giả chính' của một bài báo khoa học, vừa là 'đồng tác giả' của một bài báo khoa học khác.",
-    starterSql: `SELECT DISTINCT nv.MaNV, nv.HoTen\nFROM NHANVIEN nv\nJOIN CONGBOBB cb1 ON nv.MaNV = cb1.MaNV\nJOIN CONGBOBB cb2 ON nv.MaNV = cb2.MaNV\n-- Kiểm tra vai trò trên cb1, cb2 và điều kiện bài báo khác nhau...\n`,
+    starterSql: '',
     solutionSql: `SELECT DISTINCT nv.MaNV, nv.HoTen
 FROM NHANVIEN nv
 JOIN CONGBOBB cb1 ON nv.MaNV = cb1.MaNV
@@ -562,7 +562,7 @@ WHERE cb1.VaiTroBB = N'tác giả chính'
     title: "Liệt kê mã, tên nhân viên cùng số lượng đề tài tham gia với vai trò 'chủ nhiệm'",
     prompt:
       "Liệt kê mã nhân viên, tên nhân viên cùng với số lượng đề tài mà nhân viên đó tham gia với vai trò là 'chủ nhiệm' đề tài.",
-    starterSql: `SELECT nv.MaNV, nv.HoTen, COUNT(tg.MaDT) AS SoLuongDT\nFROM NHANVIEN nv\nLEFT JOIN THAMGIADT tg ON nv.MaNV = tg.MaNV AND tg.VaiTroDT = N'chủ nhiệm'\nGROUP BY nv.MaNV, nv.HoTen;`,
+    starterSql: '',
     solutionSql: `SELECT nv.MaNV, nv.HoTen, COUNT(tg.MaDT) AS SoLuongDT
 FROM NHANVIEN nv
 LEFT JOIN THAMGIADT tg
@@ -585,7 +585,7 @@ GROUP BY nv.MaNV, nv.HoTen;`,
     title: "Phép chia: Nhân viên công bố TẤT CẢ bài báo trên 'hội nghị quốc tế' của đề tài 'DT02'",
     prompt:
       "Tìm nhân viên (HOTEN) đã công bố tất cả các bài báo khoa học trên 'hội nghị quốc tế' của đề tài có mã đề tài 'DT02'.",
-    starterSql: `SELECT nv.HoTen\nFROM NHANVIEN nv\nWHERE NOT EXISTS (\n    -- Bài báo hội nghị quốc tế của DT02 mà nv chưa công bố\n);`,
+    starterSql: '',
     solutionSql: `SELECT nv.HoTen
 FROM NHANVIEN nv
 WHERE EXISTS (
@@ -619,7 +619,7 @@ AND NOT EXISTS (
     title: 'Cực trị theo từng nhóm: Với mỗi phòng, tìm nhân viên công bố ít bài báo khoa học nhất',
     prompt:
       'Với mỗi phòng, tìm nhân viên (MaNV, HoTen) công bố ít bài báo khoa học nhất.',
-    starterSql: `-- Dùng LEFT JOIN NHANVIEN với CONGBOBB + RANK() OVER (PARTITION BY MaPhong ORDER BY COUNT(MaBB) ASC)\n`,
+    starterSql: '',
     solutionSql: `SELECT MaNV, HoTen
 FROM (
     SELECT nv.MaNV, nv.HoTen, nv.MaPhong,

@@ -49,6 +49,7 @@ function ensureMonacoLoaded() {
 export function MonacoSqlEditor({ value, onChange, onRun, onSubmit, theme, schema }) {
   const containerRef = useRef(null);
   const editorRef = useRef(null);
+  const isSyncingRef = useRef(false);
   const callbacksRef = useRef({ onChange, onRun, onSubmit });
   const [monacoReady, setMonacoReady] = useState(false);
   const [monacoFailed, setMonacoFailed] = useState(false);
@@ -132,6 +133,7 @@ export function MonacoSqlEditor({ value, onChange, onRun, onSubmit, theme, schem
         });
 
         editor.onDidChangeModelContent(() => {
+          if (isSyncingRef.current) return;
           const currentVal = editor.getValue();
           callbacksRef.current.onChange?.(currentVal);
         });
@@ -169,7 +171,9 @@ export function MonacoSqlEditor({ value, onChange, onRun, onSubmit, theme, schem
   useEffect(() => {
     const editor = editorRef.current;
     if (editor && editor.getValue() !== (value || '')) {
+      isSyncingRef.current = true;
       editor.setValue(value || '');
+      isSyncingRef.current = false;
     }
   }, [value]);
 

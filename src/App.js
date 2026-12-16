@@ -532,9 +532,9 @@ export function App() {
                 <button
                   onClick=${handleResetCode}
                   className="px-2.5 py-1 rounded-md text-xs text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 transition"
-                  title="Khôi phục code khởi tạo ban đầu"
+                  title="Xóa trắng khung soạn thảo"
                 >
-                  ↺ Reset
+                  ↺ Xóa trắng
                 </button>
 
                 <button

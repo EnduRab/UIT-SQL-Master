@@ -20,7 +20,7 @@ export const PRACTICAL_SELECT_QUESTIONS = [
     title: 'Bài hát của Trịnh Công Sơn biểu diễn đêm 26/09/2021 (Sắp xếp tăng dần)',
     prompt:
       "Liệt kê các bài hát (MaBH, TenBH) do nhạc sĩ 'Trịnh Công Sơn' sáng tác được biểu diễn trong đêm nhạc ngày '26/09/2021'. Kết quả xuất ra theo tên bài hát có thứ tự tăng dần.",
-    starterSql: `SELECT DISTINCT bh.MaBH, bh.TenBH\nFROM BAIHAT bh\n-- Hoàn thiện câu truy vấn...\n`,
+    starterSql: '',
     solutionSql: `SELECT DISTINCT bh.MaBH, bh.TenBH
 FROM BAIHAT bh
 JOIN TACGIA tg ON bh.MaTG = tg.MaTG
@@ -44,7 +44,7 @@ ORDER BY bh.TenBH ASC;`,
     title: "Tìm tác giả bài 'Nối vòng tay lớn' do ca sĩ 'Tạ Minh Tâm' hát ngày 26/09/2021",
     prompt:
       "Tìm tác giả (MaTG, HoTen) đã sáng tác bài hát 'Nối vòng tay lớn' được ca sĩ 'Tạ Minh Tâm' trình bày trong đêm nhạc ngày '26/09/2021'.",
-    starterSql: `SELECT DISTINCT tg.MaTG, tg.HoTen\nFROM TACGIA tg\n-- Kết với BAIHAT, LICHDIEN, CASI...\n`,
+    starterSql: '',
     solutionSql: `SELECT DISTINCT tg.MaTG, tg.HoTen
 FROM TACGIA tg
 JOIN BAIHAT bh ON tg.MaTG = bh.MaTG
@@ -69,7 +69,7 @@ WHERE bh.TenBH = N'Nối vòng tay lớn'
     title: 'Thống kê số bài hát trình bày của từng ca sĩ trong đêm nhạc 26/09/2021',
     prompt:
       "Thống kê số lượng bài hát trình bày của từng ca sĩ trong đêm nhạc ngày '26/09/2021'. Thông tin thống kê gồm: mã ca sĩ, tên ca sĩ và số lượng bài hát trình bày.",
-    starterSql: `SELECT cs.MaCS, cs.HoTen, COUNT(ld.MaBH) AS SoLuongBaiHat\nFROM CASI cs\n-- Kết bảng LICHDIEN và GROUP BY...\n`,
+    starterSql: '',
     solutionSql: `SELECT cs.MaCS, cs.HoTen, COUNT(ld.MaBH) AS SoLuongBaiHat
 FROM CASI cs
 JOIN LICHDIEN ld ON cs.MaCS = ld.MaCS
@@ -91,7 +91,7 @@ GROUP BY cs.MaCS, cs.HoTen;`,
     title: "Ca sĩ hát nhạc 'Văn Cao' nhưng không hát nhạc 'Hoàng Quý' tại Mỹ Đình (22/12/2023)",
     prompt:
       "Liệt kê ca sĩ (HoTen) trong đêm nhạc ngày '22/12/2023' tại 'sân vận động Mỹ Đình Hà Nội' (TenSK) đã trình diễn bài hát của nhạc sĩ 'Văn Cao' nhưng không trình diễn bài hát của nhạc sĩ 'Hoàng Quý'.",
-    starterSql: `-- Gợi ý: Dùng phép trừ tập hợp EXCEPT hoặc NOT IN / NOT EXISTS\n`,
+    starterSql: '',
     solutionSql: `SELECT DISTINCT cs.HoTen
 FROM CASI cs
 JOIN LICHDIEN ld ON cs.MaCS = ld.MaCS
@@ -125,7 +125,7 @@ WHERE ld.NgayDien = '22/12/2023'
     title: "Phép chia: Ca sĩ đã hát TẤT CẢ bài hát của 'Trịnh Công Sơn' sáng tác sau năm 1990",
     prompt:
       "Tìm ca sĩ (HoTen) đã hát tất cả các bài hát do nhạc sĩ 'Trịnh Công Sơn' sáng tác sau năm 1990.",
-    starterSql: `SELECT cs.HoTen\nFROM CASI cs\nWHERE NOT EXISTS (\n    -- Tìm bài hát của Trịnh Công Sơn sau 1990 mà ca sĩ cs chưa từng hát\n);`,
+    starterSql: '',
     solutionSql: `SELECT cs.HoTen
 FROM CASI cs
 WHERE EXISTS (
@@ -161,7 +161,7 @@ AND NOT EXISTS (
     title: "Cực trị: Ca sĩ hát nhiều bài hát nhất của nhạc sĩ 'Trịnh Công Sơn'",
     prompt:
       "Tìm ca sĩ (MaCS, HoTen) đã hát nhiều bài hát nhất của nhạc sĩ 'Trịnh Công Sơn'. (Lưu ý: đề gốc in nhầm MaTG, hãy xuất MaCS, HoTen của ca sĩ).",
-    starterSql: `SELECT TOP 1 WITH TIES cs.MaCS, cs.HoTen\nFROM CASI cs\n-- Kết bảng và sắp xếp theo số lượng bài hát giảm dần...\n`,
+    starterSql: '',
     solutionSql: `SELECT TOP 1 WITH TIES cs.MaCS, cs.HoTen
 FROM CASI cs
 JOIN LICHDIEN ld ON cs.MaCS = ld.MaCS
@@ -188,7 +188,7 @@ ORDER BY COUNT(DISTINCT ld.MaBH) DESC;`,
     title: 'Phòng trọ giá trên 5,000,000 VNĐ và cư dân ký hợp đồng năm 2024',
     prompt:
       'Liệt kê thông tin các phòng trọ (mã, tên phòng) có giá thuê trên 5,000,000 VNĐ cùng với thông tin cư dân (mã, họ tên) đã ký hợp đồng thuê các phòng đó trong năm 2024.',
-    starterSql: `SELECT DISTINCT pt.MaPT, pt.TenPT, cd.MaCD, cd.HoTen\nFROM PHONGTRO pt\n-- Kết HOPDONG và CUDAN...\n`,
+    starterSql: '',
     solutionSql: `SELECT DISTINCT pt.MaPT, pt.TenPT, cd.MaCD, cd.HoTen
 FROM PHONGTRO pt
 JOIN HOPDONG hd ON pt.MaPT = hd.MaPT
@@ -211,7 +211,7 @@ WHERE pt.GiaPT > 5000000
     title: "Phép Giao: Dịch vụ được thanh toán trong CẢ tháng 11 và tháng 12/2024 của HĐ 'HD002'",
     prompt:
       "Liệt kê các dịch vụ (mã, tên dịch vụ) đã được thanh toán trong các phiếu tính tiền của cả hai tháng 11 và tháng 12 năm 2024 cho hợp đồng có mã 'HD002'.",
-    starterSql: `-- Dùng INTERSECT giữa truy vấn tháng 11/2024 và tháng 12/2024\n`,
+    starterSql: '',
     solutionSql: `SELECT dv.MaDV, dv.TenDV
 FROM DICHVU dv
 JOIN CHITIETTTDV ct ON dv.MaDV = ct.MADV
@@ -245,7 +245,7 @@ WHERE ptt.MaHD = 'HD002'
     title: 'Phép chia: Phiếu tính tiền năm 2024 sử dụng TẤT CẢ dịch vụ có đơn giá <= 150,000',
     prompt:
       'Tìm thông tin các phiếu tính tiền (mã phiếu tính tiền, mã hợp đồng) trong năm 2024 và đã sử dụng tất cả các dịch vụ có đơn giá từ 150,000 VNĐ trở xuống.',
-    starterSql: `SELECT ptt.MaPTT, ptt.MaHD\nFROM PHIEUTINHTIEN ptt\nWHERE YEAR(ptt.NgayTinhTien) = 2024\n  AND NOT EXISTS (\n      -- Dịch vụ có DonGia <= 150000 mà ptt chưa sử dụng\n  );`,
+    starterSql: '',
     solutionSql: `SELECT ptt.MaPTT, ptt.MaHD
 FROM PHIEUTINHTIEN ptt
 WHERE YEAR(ptt.NgayTinhTien) = 2024
@@ -277,7 +277,7 @@ WHERE YEAR(ptt.NgayTinhTien) = 2024
     title: "Với mỗi hợp đồng, đếm số phiếu tính tiền đã thanh toán bằng 'Chuyển khoản' năm 2024",
     prompt:
       "Với mỗi hợp đồng, hãy cho biết số lượng phiếu tính tiền đã được thanh toán bằng phương thức 'Chuyển khoản' trong năm 2024. Thông tin hiển thị: Mã hợp đồng, mã cư dân, số lượng.",
-    starterSql: `SELECT hd.MaHD, hd.MaCD, COUNT(ptt.MaPTT) AS SoLuong\nFROM HOPDONG hd\nLEFT JOIN PHIEUTINHTIEN ptt ON hd.MaHD = ptt.MaHD\n    -- Đặt điều kiện lọc của ptt ngay tại mệnh đề ON!\n`,
+    starterSql: '',
     solutionSql: `SELECT hd.MaHD, hd.MaCD, COUNT(ptt.MaPTT) AS SoLuong
 FROM HOPDONG hd
 LEFT JOIN PHIEUTINHTIEN ptt
@@ -302,7 +302,7 @@ GROUP BY hd.MaHD, hd.MaCD;`,
     title: 'Lồng 2 tầng: Trong các cư dân ký HĐ nhiều nhất, tìm người đã thanh toán > 15,000,000 năm 2024',
     prompt:
       'Trong các cư dân có số lần ký hợp đồng nhiều nhất, tìm cư dân (mã, họ tên) có tổng số tiền đã thanh toán trong năm 2024 nhiều hơn 15,000,000 VNĐ.',
-    starterSql: `-- Bước 1: Tìm tập MaCD có số lần ký hợp đồng nhiều nhất (TOP 1 WITH TIES hoặc >= ALL)\n-- Bước 2: Trong tập đó, lọc cư dân có SUM(TongTienTT) năm 2024 (Đã thanh toán) > 15000000\n`,
+    starterSql: '',
     solutionSql: `SELECT cd.MaCD, cd.HoTen
 FROM CUDAN cd
 JOIN HOPDONG hd ON cd.MaCD = hd.MaCD
@@ -335,7 +335,7 @@ HAVING SUM(ptt.TongTienTT) > 15000000;`,
     title: "Cư dân và phòng trọ ký hợp đồng trạng thái 'Đã hết hạn' trong năm 2024",
     prompt:
       "Liệt kê thông tin các cư dân (mã, họ tên) cùng thông tin phòng trọ (mã, tên phòng) mà cư dân đó đã ký hợp đồng với trạng thái hợp đồng 'Đã hết hạn' trong năm 2024.",
-    starterSql: `SELECT DISTINCT cd.MaCD, cd.HoTen, pt.MaPT, pt.TenPT\nFROM CUDAN cd\n-- Kết HOPDONG và PHONGTRO...\n`,
+    starterSql: '',
     solutionSql: `SELECT DISTINCT cd.MaCD, cd.HoTen, pt.MaPT, pt.TenPT
 FROM CUDAN cd
 JOIN HOPDONG hd ON cd.MaCD = hd.MaCD
@@ -358,7 +358,7 @@ WHERE hd.TrangThaiHD = N'Đã hết hạn'
     title: 'Phép Hiệu: Hợp đồng đã thanh toán PTT năm 2024 nhưng không dùng dịch vụ nào chỉ số >= 5',
     prompt:
       'Tìm các hợp đồng (mã hợp đồng, mã phòng trọ) đã thanh toán các phiếu tính tiền trong năm 2024 nhưng không sử dụng dịch vụ nào có chỉ số từ 5 trở lên trong những chi tiết của phiếu tính tiền đó.',
-    starterSql: `SELECT DISTINCT hd.MaHD, hd.MaPT\nFROM HOPDONG hd\nJOIN PHIEUTINHTIEN ptt ON hd.MaHD = ptt.MaHD\n-- Lọc năm 2024, Đã thanh toán và loại trừ ChiSoDV >= 5...\n`,
+    starterSql: '',
     solutionSql: `SELECT DISTINCT hd.MaHD, hd.MaPT
 FROM HOPDONG hd
 JOIN PHIEUTINHTIEN ptt ON hd.MaHD = ptt.MaHD
@@ -389,7 +389,7 @@ WHERE YEAR(ptt.NgayTinhTien) = 2024
     title: 'Phép chia: Dịch vụ đơn giá > 10,000 có trong TẤT CẢ phiếu tính tiền ngày 15/12/2024',
     prompt:
       'Tìm thông tin các dịch vụ (mã, tên dịch vụ) có đơn giá trên 10,000 VNĐ và có trong chi tiết của tất cả các phiếu tính tiền ngày 15/12/2024.',
-    starterSql: `SELECT dv.MaDV, dv.TenDV\nFROM DICHVU dv\nWHERE dv.DonGia > 10000\n  AND NOT EXISTS (\n      -- Phiếu tính tiền ngày 15/12/2024 không chứa dịch vụ dv\n  );`,
+    starterSql: '',
     solutionSql: `SELECT dv.MaDV, dv.TenDV
 FROM DICHVU dv
 WHERE dv.DonGia > 10000
@@ -421,7 +421,7 @@ WHERE dv.DonGia > 10000
     title: 'Với mỗi hợp đồng đã hết hạn, đếm số lượng phiếu tính tiền năm 2024 đã thanh toán',
     prompt:
       'Với mỗi hợp đồng đã hết hạn, hãy cho biết số lượng phiếu tính tiền trong năm 2024 đã được thanh toán. Thông tin hiển thị: Mã hợp đồng, mã cư dân, số lượng.',
-    starterSql: `SELECT hd.MaHD, hd.MaCD, COUNT(ptt.MaPTT) AS SoLuong\nFROM HOPDONG hd\nLEFT JOIN PHIEUTINHTIEN ptt ON hd.MaHD = ptt.MaHD\n    -- Điều kiện của ptt ở ON, điều kiện của hd ở WHERE!\n`,
+    starterSql: '',
     solutionSql: `SELECT hd.MaHD, hd.MaCD, COUNT(ptt.MaPTT) AS SoLuong
 FROM HOPDONG hd
 LEFT JOIN PHIEUTINHTIEN ptt
@@ -446,7 +446,7 @@ GROUP BY hd.MaHD, hd.MaCD;`,
     title: 'Lồng 2 tầng: Trong các cư dân ký HĐ ít nhất, tìm người đã thanh toán > 5,000,000 năm 2024',
     prompt:
       'Trong các cư dân có số lần ký hợp đồng ít nhất, tìm cư dân (mã, họ tên) có tổng số tiền đã thanh toán trong năm 2024 nhiều hơn 5,000,000 VNĐ.',
-    starterSql: `-- Tìm tập cư dân có số lần ký hợp đồng ít nhất, sau đó lọc tổng tiền đã thanh toán năm 2024 > 5000000\n`,
+    starterSql: '',
     solutionSql: `SELECT cd.MaCD, cd.HoTen
 FROM CUDAN cd
 JOIN HOPDONG hd ON cd.MaCD = hd.MaCD
@@ -480,7 +480,7 @@ HAVING SUM(ptt.TongTienTT) > 5000000;`,
     title: "Phiếu tính tiền năm 2024 kèm chi tiết sử dụng dịch vụ 'Điện'",
     prompt:
       "Liệt kê thông tin các phiếu tính tiền (mã phiếu tính tiền, mã hợp đồng) trong năm 2024 cùng với thông tin chi tiết của dịch vụ (chỉ số, thành tiền) đã sử dụng có tên là 'Điện'.",
-    starterSql: `SELECT ptt.MaPTT, ptt.MaHD, ct.ChiSoDV, ct.ThanhTien\nFROM PHIEUTINHTIEN ptt\n-- Kết CHITIETTTDV và DICHVU...\n`,
+    starterSql: '',
     solutionSql: `SELECT ptt.MaPTT, ptt.MaHD, ct.ChiSoDV, ct.ThanhTien
 FROM PHIEUTINHTIEN ptt
 JOIN CHITIETTTDV ct ON ptt.MaPTT = ct.MaPTT
@@ -503,7 +503,7 @@ WHERE YEAR(ptt.NgayTinhTien) = 2024
     title: "Phòng 'Không gác xép' ký HĐ năm 2024 chưa có PTT nào > 4,000,000 bằng 'Chuyển khoản'",
     prompt:
       "Tìm các phòng trọ (mã, tên phòng trọ) thuộc loại 'Không gác xép' được ký hợp đồng trong năm 2024 nhưng chưa có phiếu tính tiền nào có tổng tiền thanh toán lớn hơn 4,000,000 VNĐ và thanh toán bằng phương thức 'Chuyển khoản'.",
-    starterSql: `SELECT DISTINCT pt.MaPT, pt.TenPT\nFROM PHONGTRO pt\nJOIN HOPDONG hd ON pt.MaPT = hd.MaPT\n-- Lọc loại phòng, năm ký 2024 và NOT EXISTS...\n`,
+    starterSql: '',
     solutionSql: `SELECT DISTINCT pt.MaPT, pt.TenPT
 FROM PHONGTRO pt
 JOIN HOPDONG hd ON pt.MaPT = hd.MaPT
@@ -533,7 +533,7 @@ WHERE pt.LoaiPT = N'Không gác xép'
     title: "Phép chia: Cư dân đang ở đã ký HĐ thuê TẤT CẢ phòng trọ loại 'Kiot' diện tích 40 m²",
     prompt:
       "Tìm thông tin cư dân (mã, họ tên) đang ở và đã ký hợp đồng thuê tất cả các phòng trọ thuộc loại 'Kiot' và diện tích bằng 40 m².",
-    starterSql: `SELECT cd.MaCD, cd.HoTen\nFROM CUDAN cd\nWHERE cd.TrangThaiCD = N'Đang ở'\n  AND NOT EXISTS (\n      -- Phòng Kiot 40m2 mà cư dân cd chưa ký hợp đồng thuê\n  );`,
+    starterSql: '',
     solutionSql: `SELECT cd.MaCD, cd.HoTen
 FROM CUDAN cd
 WHERE cd.TrangThaiCD = N'Đang ở'
@@ -566,7 +566,7 @@ WHERE cd.TrangThaiCD = N'Đang ở'
     title: 'Với mỗi cư dân đã rời đi, thống kê số hợp đồng ký từ năm 2022 đến năm 2024',
     prompt:
       'Với mỗi cư dân đã rời đi, hãy thống kê số lượng hợp đồng có ngày ký từ năm 2022 đến năm 2024. Thông tin hiển thị: Mã cư dân, họ tên cư dân, số lượng hợp đồng.',
-    starterSql: `SELECT cd.MaCD, cd.HoTen, COUNT(hd.MaHD) AS SoLuongHD\nFROM CUDAN cd\nLEFT JOIN HOPDONG hd ON cd.MaCD = hd.MaCD\n    -- Hoàn thiện điều kiện ON, WHERE và GROUP BY...\n`,
+    starterSql: '',
     solutionSql: `SELECT cd.MaCD, cd.HoTen, COUNT(hd.MaHD) AS SoLuongHD
 FROM CUDAN cd
 LEFT JOIN HOPDONG hd
@@ -590,7 +590,7 @@ GROUP BY cd.MaCD, cd.HoTen;`,
     title: "Lồng 2 tầng: Trong các HĐ có >= 2 PTT đã thanh toán, tìm HĐ có tổng chỉ số 'Điện' ít nhất",
     prompt:
       "Trong các hợp đồng có số lượng phiếu tính tiền đã thanh toán từ 2 trở lên, tìm mã hợp đồng có tổng chỉ số đã sử dụng của dịch vụ có tên là 'Điện' ít nhất.",
-    starterSql: `-- Chú ý thứ tự: Lọc tập hợp đồng có >= 2 PTT Đã thanh toán TRƯỚC, rồi mới tìm MIN tổng chỉ số Điện TRONG tập đó!\n`,
+    starterSql: '',
     solutionSql: `SELECT TOP 1 WITH TIES ptt.MaHD
 FROM PHIEUTINHTIEN ptt
 JOIN CHITIETTTDV ct ON ptt.MaPTT = ct.MaPTT
@@ -623,7 +623,7 @@ ORDER BY SUM(ct.ChiSoDV) ASC;`,
     title: "Phòng trọ 'Đã cho thuê' và các phiếu tính tiền năm 2024 của phòng đó",
     prompt:
       "Liệt kê thông tin các phòng trọ (mã, tên phòng trọ) có tình trạng 'Đã cho thuê' cùng thông tin phiếu tính tiền (mã phiếu tính tiền, tổng tiền thanh toán) trong năm 2024 của phòng trọ đó.",
-    starterSql: `SELECT pt.MaPT, pt.TenPT, ptt.MaPTT, ptt.TongTienTT\nFROM PHONGTRO pt\n-- Kết qua HOPDONG để tới PHIEUTINHTIEN...\n`,
+    starterSql: '',
     solutionSql: `SELECT pt.MaPT, pt.TenPT, ptt.MaPTT, ptt.TongTienTT
 FROM PHONGTRO pt
 JOIN HOPDONG hd ON pt.MaPT = hd.MaPT
@@ -646,7 +646,7 @@ WHERE pt.TinhTrangPT = N'Đã cho thuê'
     title: "Phép Giao: Cư dân thuê phòng > 20m² thuộc CẢ hai loại 'Kiot' và 'Có gác xép' năm 2024",
     prompt:
       "Liệt kê các cư dân (mã, họ tên) đã ký hợp đồng thuê các phòng trọ có diện tích trên 20 m² thuộc cả hai loại 'Kiot' và 'Có gác xép' trong năm 2024.",
-    starterSql: `-- Dùng INTERSECT giữa tập cư dân thuê Kiot (>20m2, 2024) và tập cư dân thuê Có gác xép (>20m2, 2024)\n`,
+    starterSql: '',
     solutionSql: `SELECT cd.MaCD, cd.HoTen
 FROM CUDAN cd
 JOIN HOPDONG hd ON cd.MaCD = hd.MaCD
@@ -678,7 +678,7 @@ WHERE pt.DienTich > 20
     title: "Phép chia: PTT > 2,000,000 bằng 'Tiền mặt' sử dụng TẤT CẢ dịch vụ đơn giá <= 50,000",
     prompt:
       "Tìm thông tin các phiếu tính tiền (mã phiếu tính tiền, mã hợp đồng) có tổng tiền thanh toán trên 2,000,000 VNĐ, thanh toán bằng phương thức 'Tiền mặt' và đã sử dụng tất cả các dịch vụ có đơn giá từ 50,000 trở xuống.",
-    starterSql: `SELECT ptt.MaPTT, ptt.MaHD\nFROM PHIEUTINHTIEN ptt\nWHERE ptt.TongTienTT > 2000000\n  AND ptt.PhuongThucTT = N'Tiền mặt'\n  AND NOT EXISTS (\n      -- Dịch vụ DonGia <= 50000 mà ptt chưa sử dụng\n  );`,
+    starterSql: '',
     solutionSql: `SELECT ptt.MaPTT, ptt.MaHD
 FROM PHIEUTINHTIEN ptt
 WHERE ptt.TongTienTT > 2000000
@@ -711,7 +711,7 @@ WHERE ptt.TongTienTT > 2000000
     title: "Với mỗi cư dân đang ở, thống kê số HĐ 'Đã hết hạn' có ngày hết hạn trong năm 2024",
     prompt:
       "Với mỗi cư dân đang ở, hãy thống kê số lượng hợp đồng có trạng thái hợp đồng 'Đã hết hạn' và có ngày hết hạn trong năm 2024. Thông tin hiển thị: Mã cư dân, họ tên cư dân, số lượng hợp đồng.",
-    starterSql: `SELECT cd.MaCD, cd.HoTen, COUNT(hd.MaHD) AS SoLuongHD\nFROM CUDAN cd\nLEFT JOIN HOPDONG hd ON cd.MaCD = hd.MaCD\n    -- Điều kiện của hd đặt ở ON, điều kiện của cd đặt ở WHERE\n`,
+    starterSql: '',
     solutionSql: `SELECT cd.MaCD, cd.HoTen, COUNT(hd.MaHD) AS SoLuongHD
 FROM CUDAN cd
 LEFT JOIN HOPDONG hd
@@ -736,7 +736,7 @@ GROUP BY cd.MaCD, cd.HoTen;`,
     title: "Lồng 2 tầng: Trong các HĐ có tổng chỉ số 'Điện' ít nhất, tìm HĐ có >= 2 PTT đã thanh toán",
     prompt:
       "Trong các hợp đồng có tổng chỉ số đã sử dụng của dịch vụ có tên là 'Điện' ít nhất, tìm mã hợp đồng có số lượng phiếu tính tiền đã thanh toán từ 2 trở lên.",
-    starterSql: `-- Chú ý: Đảo ngược thứ tự với Đề 201! Tìm các HĐ đồng hạng tổng chỉ số Điện ít nhất TRƯỚC, rồi lọc >= 2 PTT Đã thanh toán!\n`,
+    starterSql: '',
     solutionSql: `SELECT ptt.MaHD
 FROM PHIEUTINHTIEN ptt
 WHERE ptt.TinhTrangTT = N'Đã thanh toán'
@@ -769,7 +769,7 @@ HAVING COUNT(ptt.MaPTT) >= 2;`,
     title: "Bác sĩ chuyên khoa 'Tai mũi họng' và bệnh nhân khám trong năm 2024",
     prompt:
       "Liệt kê thông tin các bác sĩ (mã, họ tên) thuộc chuyên khoa 'Tai mũi họng' cùng với thông tin các bệnh nhân (mã, họ tên) mà bác sĩ đó khám bệnh trong năm 2024.",
-    starterSql: `SELECT DISTINCT bs.MaBS, bs.HoTenBS, bn.MaBN, bn.HoTenBN\nFROM BACSI bs\n-- Kết KHAMBENH và BENHNHAN...\n`,
+    starterSql: '',
     solutionSql: `SELECT DISTINCT bs.MaBS, bs.HoTenBS, bn.MaBN, bn.HoTenBN
 FROM BACSI bs
 JOIN KHAMBENH kb ON bs.MaBS = kb.MaBS
@@ -792,7 +792,7 @@ WHERE bs.ChuyenKhoa = N'Tai mũi họng'
     title: 'Bệnh nhân khám năm 2024 nhưng không có đơn thuốc đã thanh toán nào >= 100,000 VNĐ',
     prompt:
       'Liệt kê các bệnh nhân (mã, họ tên) đã được khám bệnh trong năm 2024 nhưng không có đơn thuốc nào đã thanh toán có tổng tiền thanh toán từ 100,000 VNĐ trở lên.',
-    starterSql: `SELECT DISTINCT bn.MaBN, bn.HoTenBN\nFROM BENHNHAN bn\nJOIN KHAMBENH kb ON bn.MaBN = kb.MaBN\nWHERE YEAR(kb.NgayKham) = 2024\n  AND NOT EXISTS (\n      -- Đơn thuốc Đã thanh toán có TongTienTT >= 100000 của bn\n  );`,
+    starterSql: '',
     solutionSql: `SELECT DISTINCT bn.MaBN, bn.HoTenBN
 FROM BENHNHAN bn
 JOIN KHAMBENH kb ON bn.MaBN = kb.MaBN
@@ -821,7 +821,7 @@ WHERE YEAR(kb.NgayKham) = 2024
     title: "Phép chia: Đơn thuốc năm 2024 đã thanh toán có TẤT CẢ thuốc thuộc loại 'Thuốc dị ứng'",
     prompt:
       "Tìm thông tin các đơn thuốc (mã đơn thuốc, mã khám bệnh) cấp trong năm 2024 đã được thanh toán và trong chi tiết đơn thuốc có tất cả các thuốc thuộc loại 'Thuốc dị ứng'.",
-    starterSql: `SELECT dt.MaDT, dt.MaKB\nFROM DONTHUOC dt\nWHERE YEAR(dt.NgayCapThuoc) = 2024\n  AND dt.TinhTrangDT = N'Đã thanh toán'\n  AND NOT EXISTS (\n      -- Thuốc loại 'Thuốc dị ứng' không có trong đơn thuốc dt\n  );`,
+    starterSql: '',
     solutionSql: `SELECT dt.MaDT, dt.MaKB
 FROM DONTHUOC dt
 WHERE YEAR(dt.NgayCapThuoc) = 2024
@@ -854,7 +854,7 @@ WHERE YEAR(dt.NgayCapThuoc) = 2024
     title: 'Với mỗi bệnh nhân không có thẻ BHYT, đếm số đơn thuốc cấp năm 2024 đã thanh toán',
     prompt:
       'Với mỗi bệnh nhân không có thẻ bảo hiểm y tế, hãy cho biết số lượng đơn thuốc cấp trong năm 2024 đã được thanh toán. Thông tin hiển thị: Mã bệnh nhân, họ tên bệnh nhân, số lượng.',
-    starterSql: `SELECT bn.MaBN, bn.HoTenBN, COUNT(dt.MaDT) AS SoLuong\nFROM BENHNHAN bn\n-- Dùng LEFT JOIN qua KHAMBENH và DONTHUOC...\n`,
+    starterSql: '',
     solutionSql: `SELECT bn.MaBN, bn.HoTenBN, COUNT(dt.MaDT) AS SoLuong
 FROM BENHNHAN bn
 LEFT JOIN (
@@ -883,7 +883,7 @@ GROUP BY bn.MaBN, bn.HoTenBN;`,
     title: 'Lồng 2 tầng: Trong các bệnh nhân khám ít nhất, tìm người có tổng tiền đã thanh toán 2024 < 100,000',
     prompt:
       'Trong các bệnh nhân có số lần khám bệnh ít nhất, tìm bệnh nhân (mã, họ tên) có tổng số tiền đã thanh toán cho các đơn thuốc cấp trong năm 2024 ít hơn 100,000 VNĐ.',
-    starterSql: `-- Bước 1: Tìm các MaBN có số lần khám bệnh ít nhất\n-- Bước 2: Lọc bệnh nhân có tổng TongTienTT (đơn cấp năm 2024, Đã thanh toán) < 100000\n`,
+    starterSql: '',
     solutionSql: `SELECT bn.MaBN, bn.HoTenBN
 FROM BENHNHAN bn
 LEFT JOIN (
@@ -920,7 +920,7 @@ HAVING ISNULL(SUM(tt.TongTienTT), 0) < 100000;`,
     title: "Bệnh nhân ở 'Tp.HCM' và thông tin đơn thuốc cấp trong năm 2024",
     prompt:
       "Liệt kê thông tin các bệnh nhân (mã, họ tên) có địa chỉ ở 'Tp.HCM' cùng thông tin đơn thuốc (mã đơn thuốc, tổng tiền thanh toán) cấp trong năm 2024 của bệnh nhân đó.",
-    starterSql: `SELECT bn.MaBN, bn.HoTenBN, dt.MaDT, dt.TongTienTT\nFROM BENHNHAN bn\n-- Kết KHAMBENH và DONTHUOC...\n`,
+    starterSql: '',
     solutionSql: `SELECT bn.MaBN, bn.HoTenBN, dt.MaDT, dt.TongTienTT
 FROM BENHNHAN bn
 JOIN KHAMBENH kb ON bn.MaBN = kb.MaBN
@@ -943,7 +943,7 @@ WHERE bn.DiaChi = N'Tp.HCM'
     title: "Phép Giao: Bệnh nhân BHYT >= 0.1 khám bởi bác sĩ thuộc CẢ 'Nội khoa' và 'Tai mũi họng' năm 2024",
     prompt:
       "Liệt kê các bệnh nhân (mã, họ tên) có tỷ lệ chi phí do bảo hiểm y tế chi trả từ 0.1 trở lên và được khám bởi bác sĩ thuộc cả hai chuyên khoa 'Nội khoa' và 'Tai mũi họng' trong năm 2024.",
-    starterSql: `-- Dùng INTERSECT giữa lượt khám chuyên khoa 'Nội khoa' và 'Tai mũi họng' năm 2024\n`,
+    starterSql: '',
     solutionSql: `SELECT bn.MaBN, bn.HoTenBN
 FROM BENHNHAN bn
 JOIN KHAMBENH kb ON bn.MaBN = kb.MaBN
@@ -975,7 +975,7 @@ WHERE bn.BHYTChiTra >= 0.1
     title: "Phép chia: Thuốc 'Thuốc giảm đau' có trong TẤT CẢ đơn thuốc ngày 01/12/2024 đã thanh toán",
     prompt:
       "Tìm thông tin các thuốc (mã, tên thuốc) thuộc loại 'Thuốc giảm đau' có trong chi tiết của tất cả các đơn thuốc cấp vào ngày 01/12/2024 và đã được thanh toán.",
-    starterSql: `SELECT th.MaThuoc, th.TenThuoc\nFROM THUOC th\nWHERE th.LoaiThuoc = N'Thuốc giảm đau'\n  AND NOT EXISTS (\n      -- Đơn thuốc cấp ngày 01/12/2024 Đã thanh toán mà không có thuốc th\n  );`,
+    starterSql: '',
     solutionSql: `SELECT th.MaThuoc, th.TenThuoc
 FROM THUOC th
 WHERE th.LoaiThuoc = N'Thuốc giảm đau'
@@ -1011,7 +1011,7 @@ WHERE th.LoaiThuoc = N'Thuốc giảm đau'
     title: 'Với mỗi bác sĩ, thống kê số lượt bệnh nhân có thẻ BHYT đã khám trong năm 2024',
     prompt:
       'Với mỗi bác sĩ, hãy cho biết số lượt bệnh nhân có thẻ bảo hiểm y tế mà bác sĩ đó đã khám trong năm 2024. Thông tin hiển thị: Mã bác sĩ, họ tên bác sĩ, số lượt.',
-    starterSql: `SELECT bs.MaBS, bs.HoTenBS, COUNT(kb_bhyt.MaKB) AS SoLuot\nFROM BACSI bs\n-- Dùng LEFT JOIN với các lượt khám năm 2024 của bệnh nhân có SoBHYT IS NOT NULL...\n`,
+    starterSql: '',
     solutionSql: `SELECT bs.MaBS, bs.HoTenBS, COUNT(d.MaKB) AS SoLuot
 FROM BACSI bs
 LEFT JOIN (
@@ -1038,7 +1038,7 @@ GROUP BY bs.MaBS, bs.HoTenBS;`,
     title: 'Lồng 2 tầng: Trong các bệnh nhân khám nhiều nhất, tìm người đã thanh toán > 250,000 năm 2024',
     prompt:
       'Trong các bệnh nhân có số lần khám bệnh nhiều nhất, tìm bệnh nhân (mã, họ tên) có tổng số tiền đã thanh toán cho các đơn thuốc cấp trong năm 2024 nhiều hơn 250,000 VNĐ.',
-    starterSql: `-- Tìm các bệnh nhân có COUNT(MaKB) lớn nhất, sau đó lọc SUM(TongTienTT) năm 2024 (Đã thanh toán) > 250000\n`,
+    starterSql: '',
     solutionSql: `SELECT bn.MaBN, bn.HoTenBN
 FROM BENHNHAN bn
 JOIN KHAMBENH kb ON bn.MaBN = kb.MaBN

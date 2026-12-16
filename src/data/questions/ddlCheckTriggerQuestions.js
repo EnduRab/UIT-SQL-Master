@@ -19,7 +19,7 @@ export const DDL_CHECK_TRIGGER_QUESTIONS = [
     title: 'Cài đặt lược đồ CSDL Quản lý Ca sĩ (4 bảng, PK & FK)',
     prompt:
       'Cài đặt lược đồ CSDL "QUẢN LÝ CA SĨ" gồm 4 quan hệ: CASI, TACGIA, BAIHAT, LICHDIEN theo đúng mô tả thuộc tính ở tab Lược đồ CSDL. Khai báo đầy đủ khóa chính (chú ý khóa chính tổ hợp của LICHDIEN) và các khóa ngoại.',
-    starterSql: `-- Viết lệnh CREATE TABLE cho 4 bảng: CASI, TACGIA, BAIHAT, LICHDIEN\nCREATE TABLE CASI (\n    MaCS char(5) PRIMARY KEY,\n    HoTen varchar(30),\n    NgaySinh smalldatetime,\n    SoDT varchar(15)\n);\n\n-- Tiếp tục tạo các bảng còn lại...\n`,
+    starterSql: '',
     solutionSql: `CREATE TABLE CASI (
     MaCS char(5) PRIMARY KEY,
     HoTen varchar(30),
@@ -85,7 +85,7 @@ CREATE TABLE LICHDIEN (
     title: 'Tạo CSDL Quản lý Phòng trọ QLPT – Bản Đề 101/102 (6 bảng)',
     prompt:
       'Tạo cơ sở dữ liệu tên "QLPT" bao gồm 6 quan hệ: PHONGTRO (MaPT, TenPT, DienTich, GiaPT, TinhTrangPT), CUDAN (MaCD, HoTen, CCCD, DiaChi, SoDT, NgayThue, TrangThaiCD), HOPDONG, DICHVU, PHIEUTINHTIEN và CHITIETTTDV. Khai báo đầy đủ khóa chính, khóa ngoại.',
-    starterSql: `CREATE DATABASE QLPT;\nUSE QLPT;\n\nCREATE TABLE PHONGTRO (\n    MaPT char(5) PRIMARY KEY,\n    TenPT nvarchar(50),\n    DienTich float,\n    GiaPT money,\n    TinhTrangPT nvarchar(20)\n);\n\n-- Tiếp tục khai báo 5 bảng còn lại...\n`,
+    starterSql: '',
     solutionSql: `CREATE TABLE PHONGTRO (
     MaPT char(5) PRIMARY KEY,
     TenPT nvarchar(50),
@@ -183,7 +183,7 @@ CREATE TABLE CHITIETTTDV (
     title: 'Tạo CSDL Quản lý Phòng trọ QLPT – Bản Đề 201 (Có thêm LoaiPT)',
     prompt:
       'Tạo CSDL "QLPT" gồm 6 bảng theo Đề 201: PHONGTRO có thêm thuộc tính LoaiPT nvarchar(15), cùng các bảng CUDAN, HOPDONG, DICHVU, PHIEUTINHTIEN, CHITIETTTDV. Khai báo đầy đủ khóa chính, khóa ngoại.',
-    starterSql: `-- Chú ý: Ở Đề 201, bảng PHONGTRO có thêm cột LoaiPT nvarchar(15)\nCREATE TABLE PHONGTRO (\n    MaPT char(5) PRIMARY KEY,\n    TenPT nvarchar(50),\n    DienTich float,\n    LoaiPT nvarchar(15),\n    GiaPT money,\n    TinhTrangPT nvarchar(20)\n);\n`,
+    starterSql: '',
     solutionSql: `CREATE TABLE PHONGTRO (
     MaPT char(5) PRIMARY KEY,
     TenPT nvarchar(50),
@@ -282,7 +282,7 @@ CREATE TABLE CHITIETTTDV (
     title: 'Tạo CSDL Quản lý Khám bệnh QLKB (6 bảng, PK & FK)',
     prompt:
       'Tạo cơ sở dữ liệu tên "QLKB" bao gồm 6 quan hệ: BENHNHAN, BACSI, KHAMBENH, THUOC, DONTHUOC, CHITIETDT như bảng thuộc tính ở tab Lược đồ CSDL. Khai báo đầy đủ khóa chính và khóa ngoại.',
-    starterSql: `CREATE DATABASE QLKB;\nUSE QLKB;\n\nCREATE TABLE BENHNHAN (\n    MaBN char(5) PRIMARY KEY,\n    HoTenBN nvarchar(50),\n    NgaySinh smalldatetime,\n    CCCD nvarchar(12),\n    SoBHYT nvarchar(15),\n    BHYTChiTra float,\n    DiaChi nvarchar(100)\n);\n\n-- Tiếp tục khai báo 5 bảng còn lại...\n`,
+    starterSql: '',
     solutionSql: `CREATE TABLE BENHNHAN (
     MaBN char(5) PRIMARY KEY,
     HoTenBN nvarchar(50),
@@ -383,7 +383,7 @@ CREATE TABLE CHITIETDT (
     targetTable: 'PHONGTRO',
     title: 'Ràng buộc diện tích phòng trọ từ 10 đến 50 m²',
     prompt: 'Hiện thực ràng buộc toàn vẹn: Diện tích của một căn phòng trọ (DienTich trong bảng PHONGTRO) có giá trị từ 10 đến 50 m².',
-    starterSql: `ALTER TABLE PHONGTRO\nADD CONSTRAINT CK_PHONGTRO_DienTich CHECK (...);`,
+    starterSql: '',
     solutionSql: `ALTER TABLE PHONGTRO\nADD CONSTRAINT CK_PHONGTRO_DienTich CHECK (DienTich >= 10 AND DienTich <= 50);`,
     hint: 'Sử dụng ALTER TABLE PHONGTRO ADD CONSTRAINT ... CHECK (DienTich BETWEEN 10 AND 50).',
     trapWarning: '"Từ 10 đến 50" bao gồm cả hai đầu mút 10 và 50 (>= 10 AND <= 50 hoặc BETWEEN 10 AND 50). Không dùng dấu > và <.',
@@ -406,7 +406,7 @@ CREATE TABLE CHITIETDT (
     targetTable: 'PHIEUTINHTIEN',
     title: 'Ràng buộc tình trạng thanh toán của phiếu tính tiền',
     prompt: "Hiện thực ràng buộc toàn vẹn: Tình trạng thanh toán (TinhTrangTT) của phiếu tính tiền (PHIEUTINHTIEN) chỉ nhận một trong hai giá trị 'Chưa thanh toán' hoặc 'Đã thanh toán'.",
-    starterSql: `ALTER TABLE PHIEUTINHTIEN\nADD CONSTRAINT CK_PTT_TinhTrang CHECK (...);`,
+    starterSql: '',
     solutionSql: `ALTER TABLE PHIEUTINHTIEN\nADD CONSTRAINT CK_PTT_TinhTrang CHECK (TinhTrangTT IN (N'Chưa thanh toán', N'Đã thanh toán'));`,
     hint: 'Dùng toán tử IN (N\'Chưa thanh toán\', N\'Đã thanh toán\') hoặc OR.',
     trapWarning: 'Viết chính xác từng dấu tiếng Việt của chuỗi "Chưa thanh toán" và "Đã thanh toán", kèm tiền tố N trước chuỗi trong SQL Server.',
@@ -428,7 +428,7 @@ CREATE TABLE CHITIETDT (
     targetTable: 'PHONGTRO',
     title: 'Ràng buộc giá thuê phòng trọ từ 500,000 đến 20,000,000 VNĐ',
     prompt: 'Hiện thực ràng buộc toàn vẹn: Giá thuê phòng trọ (GiaPT trong bảng PHONGTRO) có giá trị trong khoảng từ 500,000 VNĐ đến 20,000,000 VNĐ.',
-    starterSql: `ALTER TABLE PHONGTRO\nADD CONSTRAINT CK_PHONGTRO_GiaPT CHECK (...);`,
+    starterSql: '',
     solutionSql: `ALTER TABLE PHONGTRO\nADD CONSTRAINT CK_PHONGTRO_GiaPT CHECK (GiaPT BETWEEN 500000 AND 20000000);`,
     hint: 'Trong SQL không viết dấu phẩy phân cách hàng nghìn trong số (viết 500000 và 20000000).',
     trapWarning: 'Đếm kỹ số lượng chữ số 0 (500000 = 5 số 0; 20000000 = 7 số 0) và tuyệt đối không gõ 500,000 trong biểu thức SQL.',
@@ -451,7 +451,7 @@ CREATE TABLE CHITIETDT (
     targetTable: 'CUDAN',
     title: 'Ràng buộc trạng thái cư dân (Đang ở / Đã rời đi)',
     prompt: "Hiện thực ràng buộc toàn vẹn: Trạng thái cư dân (TrangThaiCD trong bảng CUDAN) chỉ nhận một trong hai giá trị 'Đang ở' hoặc 'Đã rời đi'.",
-    starterSql: `ALTER TABLE CUDAN\nADD CONSTRAINT CK_CUDAN_TrangThai CHECK (...);`,
+    starterSql: '',
     solutionSql: `ALTER TABLE CUDAN\nADD CONSTRAINT CK_CUDAN_TrangThai CHECK (TrangThaiCD IN (N'Đang ở', N'Đã rời đi'));`,
     hint: "Kiểm tra cột TrangThaiCD thuộc tập (N'Đang ở', N'Đã rời đi').",
     trapWarning: 'Chú ý viết hoa chữ cái đầu "Đang ở" và "Đã rời đi" đúng y hệt đề bài.',
@@ -473,7 +473,7 @@ CREATE TABLE CHITIETDT (
     targetTable: 'DICHVU',
     title: 'Ràng buộc đơn giá dịch vụ từ 2,000 đến 500,000 VNĐ',
     prompt: 'Hiện thực ràng buộc toàn vẹn: Đơn giá của các dịch vụ (DonGia trong bảng DICHVU) có giá trị từ 2,000 VNĐ đến 500,000 VNĐ.',
-    starterSql: `ALTER TABLE DICHVU\nADD CONSTRAINT CK_DICHVU_DonGia CHECK (...);`,
+    starterSql: '',
     solutionSql: `ALTER TABLE DICHVU\nADD CONSTRAINT CK_DICHVU_DonGia CHECK (DonGia BETWEEN 2000 AND 500000);`,
     hint: 'Áp dụng CHECK (DonGia >= 2000 AND DonGia <= 500000) trên bảng DICHVU.',
     trapWarning: 'Không nhầm lẫn giữa cột DonGia của bảng DICHVU với cột GiaPT của bảng PHONGTRO.',
@@ -496,7 +496,7 @@ CREATE TABLE CHITIETDT (
     targetTable: 'PHONGTRO',
     title: 'Ràng buộc loại phòng trọ (Kiot / Có gác xép / Không gác xép)',
     prompt: "Hiện thực ràng buộc toàn vẹn: Loại phòng trọ (LoaiPT trong bảng PHONGTRO) chỉ nhận một trong các giá trị 'Kiot', 'Có gác xép', 'Không gác xép'.",
-    starterSql: `ALTER TABLE PHONGTRO\nADD CONSTRAINT CK_PHONGTRO_LoaiPT CHECK (...);`,
+    starterSql: '',
     solutionSql: `ALTER TABLE PHONGTRO\nADD CONSTRAINT CK_PHONGTRO_LoaiPT CHECK (LoaiPT IN (N'Kiot', N'Có gác xép', N'Không gác xép'));`,
     hint: "Dùng LoaiPT IN (N'Kiot', N'Có gác xép', N'Không gác xép').",
     trapWarning: 'Trong bảng mô tả trang 1 viết thường "có gác xép", nhưng yêu cầu câu 2.2 viết hoa chữ đầu "Có gác xép", "Không gác xép" — luôn bám sát chuỗi trong dấu nháy đơn của câu hỏi 2.2.',
@@ -519,7 +519,7 @@ CREATE TABLE CHITIETDT (
     targetTable: 'HOPDONG',
     title: 'Ràng buộc ngày ký không lớn hơn ngày hết hạn hợp đồng',
     prompt: 'Hiện thực ràng buộc toàn vẹn: Ngày ký hợp đồng (NgayKy) không được lớn hơn ngày hết hạn hợp đồng (NgayHetHan) trên bảng HOPDONG.',
-    starterSql: `ALTER TABLE HOPDONG\nADD CONSTRAINT CK_HOPDONG_Ngay CHECK (...);`,
+    starterSql: '',
     solutionSql: `ALTER TABLE HOPDONG\nADD CONSTRAINT CK_HOPDONG_Ngay CHECK (NgayKy <= NgayHetHan);`,
     hint: '"Không được lớn hơn" tương đương với nhỏ hơn hoặc bằng (NgayKy <= NgayHetHan).',
     trapWarning: 'Chú ý mệnh đề phủ định: "không được lớn hơn" là <= (cho phép NgayKy = NgayHetHan), nhiều bạn viết nhầm thành < làm sai trường hợp biên bằng nhau.',
@@ -541,7 +541,7 @@ CREATE TABLE CHITIETDT (
     targetTable: 'PHONGTRO',
     title: 'Ràng buộc tình trạng phòng trọ (Trống / Đã cho thuê)',
     prompt: "Hiện thực ràng buộc toàn vẹn: Tình trạng phòng trọ (TinhTrangPT trong bảng PHONGTRO) chỉ nhận một trong hai giá trị 'Trống' hoặc 'Đã cho thuê'.",
-    starterSql: `ALTER TABLE PHONGTRO\nADD CONSTRAINT CK_PHONGTRO_TinhTrang CHECK (...);`,
+    starterSql: '',
     solutionSql: `ALTER TABLE PHONGTRO\nADD CONSTRAINT CK_PHONGTRO_TinhTrang CHECK (TinhTrangPT IN (N'Trống', N'Đã cho thuê'));`,
     hint: "Dùng CHECK (TinhTrangPT IN (N'Trống', N'Đã cho thuê')).",
     trapWarning: 'Kiểm tra đúng tên cột TinhTrangPT (không phải TrangThaiPT).',
@@ -563,7 +563,7 @@ CREATE TABLE CHITIETDT (
     targetTable: 'BENHNHAN',
     title: 'Ràng buộc tỷ lệ BHYT chi trả của bệnh nhân từ 0 đến 0.7',
     prompt: 'Hiện thực ràng buộc toàn vẹn: Tỷ lệ chi phí do bảo hiểm y tế chi trả (BHYTChiTra) của mỗi bệnh nhân (BENHNHAN) có giá trị từ 0 đến 0.7.',
-    starterSql: `ALTER TABLE BENHNHAN\nADD CONSTRAINT CK_BENHNHAN_BHYT CHECK (...);`,
+    starterSql: '',
     solutionSql: `ALTER TABLE BENHNHAN\nADD CONSTRAINT CK_BENHNHAN_BHYT CHECK (BHYTChiTra >= 0 AND BHYTChiTra <= 0.7);`,
     hint: 'BHYTChiTra BETWEEN 0 AND 0.7 trên bảng BENHNHAN.',
     trapWarning: 'Cột BHYTChiTra xuất hiện ở cả bảng BENHNHAN và DONTHUOC; đề ghi rõ "của mỗi bệnh nhân" nên phải đặt trên bảng BENHNHAN.',
@@ -586,7 +586,7 @@ CREATE TABLE CHITIETDT (
     targetTable: 'DONTHUOC',
     title: 'Ràng buộc tình trạng thanh toán của đơn thuốc',
     prompt: "Hiện thực ràng buộc toàn vẹn: Tình trạng thanh toán của đơn thuốc (TinhTrangDT trong bảng DONTHUOC) chỉ nhận một trong hai giá trị 'Chưa thanh toán' hoặc 'Đã thanh toán'.",
-    starterSql: `ALTER TABLE DONTHUOC\nADD CONSTRAINT CK_DONTHUOC_TinhTrang CHECK (...);`,
+    starterSql: '',
     solutionSql: `ALTER TABLE DONTHUOC\nADD CONSTRAINT CK_DONTHUOC_TinhTrang CHECK (TinhTrangDT IN (N'Chưa thanh toán', N'Đã thanh toán'));`,
     hint: "Kiểm tra cột TinhTrangDT trên bảng DONTHUOC.",
     trapWarning: 'Tên cột trong bảng DONTHUOC là TinhTrangDT (không phải TinhTrangTT).',
@@ -608,7 +608,7 @@ CREATE TABLE CHITIETDT (
     targetTable: 'KHAMBENH',
     title: 'Ràng buộc thời gian tái khám từ 0 đến 365 ngày',
     prompt: 'Hiện thực ràng buộc toàn vẹn: Thời gian tái khám (TaiKham) của khám bệnh (KHAMBENH) có giá trị từ 0 đến 365 ngày.',
-    starterSql: `ALTER TABLE KHAMBENH\nADD CONSTRAINT CK_KHAMBENH_TaiKham CHECK (...);`,
+    starterSql: '',
     solutionSql: `ALTER TABLE KHAMBENH\nADD CONSTRAINT CK_KHAMBENH_TaiKham CHECK (TaiKham BETWEEN 0 AND 365);`,
     hint: 'Dùng CHECK (TaiKham >= 0 AND TaiKham <= 365).',
     trapWarning: 'Bao gồm cả giá trị 0 (không hẹn tái khám) và 365.',
@@ -631,7 +631,7 @@ CREATE TABLE CHITIETDT (
     targetTable: 'THUOC',
     title: 'Ràng buộc đơn vị tính của thuốc (viên, hộp, lọ, vỉ)',
     prompt: "Hiện thực ràng buộc toàn vẹn: Đơn vị tính (DVT) của thuốc (THUOC) chỉ nhận một trong các giá trị 'viên', 'hộp', 'lọ', 'vỉ'.",
-    starterSql: `ALTER TABLE THUOC\nADD CONSTRAINT CK_THUOC_DVT CHECK (...);`,
+    starterSql: '',
     solutionSql: `ALTER TABLE THUOC\nADD CONSTRAINT CK_THUOC_DVT CHECK (DVT IN (N'viên', N'hộp', N'lọ', N'vỉ'));`,
     hint: "Dùng DVT IN (N'viên', N'hộp', N'lọ', N'vỉ').",
     trapWarning: 'Ở bảng mô tả trang 1 chỉ liệt kê ví dụ "(viên, hộp, lọ)", còn câu 2.2 yêu cầu đủ 4 giá trị có cả "vỉ" và viết chữ thường toàn bộ.',
@@ -655,7 +655,7 @@ CREATE TABLE CHITIETDT (
     title: 'Trigger: Trong cùng một ngày diễn, mỗi ca sĩ hát ít nhất 2 bài',
     prompt:
       'Hiện thực ràng buộc toàn vẹn bằng Trigger trên bảng LICHDIEN: Trong cùng một ngày diễn, mỗi ca sĩ đã tham gia biểu diễn trong ngày đó phải hát ít nhất 2 bài trở lên (kiểm tra khi xóa hoặc cập nhật làm số bài hát trong ngày của ca sĩ còn < 2 nhưng > 0, hoặc khi thêm mới 1 dòng đơn lẻ).',
-    starterSql: `CREATE TRIGGER TRG_LICHDIEN_ToiThieu2Bai\nON LICHDIEN\nFOR INSERT, UPDATE, DELETE\nAS\nBEGIN\n    -- Kiểm tra nếu tồn tại (MaCS, NgayDien) trong LICHDIEN có COUNT(*) < 2 thì ROLLBACK\nEND;`,
+    starterSql: '',
     solutionSql: `CREATE TRIGGER TRG_LICHDIEN_ToiThieu2Bai
 ON LICHDIEN
 FOR INSERT, UPDATE, DELETE
@@ -706,7 +706,7 @@ END;`,
     title: 'Trigger: Ngày diễn của ca sĩ phải lớn hơn ngày sinh của ca sĩ đó',
     prompt:
       'Hiện thực ràng buộc toàn vẹn bằng Trigger trên bảng LICHDIEN (cho thao tác INSERT, UPDATE): Ngày diễn (NgayDien) của một ca sĩ phải lớn hơn ngày sinh (NgaySinh) của ca sĩ đó.',
-    starterSql: `CREATE TRIGGER TRG_LICHDIEN_NgayDien\nON LICHDIEN\nFOR INSERT, UPDATE\nAS\nBEGIN\n    -- Kết bảng inserted với CASI để kiểm tra NgayDien <= NgaySinh\nEND;`,
+    starterSql: '',
     solutionSql: `CREATE TRIGGER TRG_LICHDIEN_NgayDien
 ON LICHDIEN
 FOR INSERT, UPDATE
@@ -755,7 +755,7 @@ END;`,
     title: 'Trigger: ThanhTien = ChiSoDV * DonGia khi THÊM MỚI chi tiết dịch vụ',
     prompt:
       'Số tiền của mỗi dịch vụ đã sử dụng (ThanhTien) trong chi tiết tính tiền (CHITIETTTDV) được tính bằng chỉ số đã sử dụng (ChiSoDV) nhân với đơn giá (DonGia) của dịch vụ đó. Hãy viết Trigger để tạo ràng buộc trên cho thao tác THÊM MỚI một chi tiết sử dụng dịch vụ.',
-    starterSql: `CREATE TRIGGER TRG_CHITIETTTDV_Insert\nON CHITIETTTDV\nFOR INSERT\nAS\nBEGIN\n    -- Kiểm tra vi phạm (hoặc tự động cập nhật ThanhTien = ChiSoDV * DonGia)\nEND;`,
+    starterSql: '',
     solutionSql: `CREATE TRIGGER TRG_CHITIETTTDV_Insert
 ON CHITIETTTDV
 FOR INSERT
@@ -801,7 +801,7 @@ END;`,
     title: 'Trigger: ThanhTien = ChiSoDV * DonGia khi SỬA chi tiết dịch vụ',
     prompt:
       'Số tiền của mỗi dịch vụ đã sử dụng (ThanhTien) trong chi tiết tính tiền (CHITIETTTDV) được tính bằng chỉ số đã sử dụng (ChiSoDV) nhân với đơn giá (DonGia) của dịch vụ đó. Hãy viết Trigger để tạo ràng buộc trên cho thao tác SỬA một chi tiết sử dụng dịch vụ.',
-    starterSql: `CREATE TRIGGER TRG_CHITIETTTDV_Update\nON CHITIETTTDV\nFOR UPDATE\nAS\nBEGIN\n    -- Kiểm tra hoặc tự động cập nhật ThanhTien khi UPDATE trên CHITIETTTDV\nEND;`,
+    starterSql: '',
     solutionSql: `CREATE TRIGGER TRG_CHITIETTTDV_Update
 ON CHITIETTTDV
 FOR UPDATE
@@ -847,7 +847,7 @@ END;`,
     title: 'Trigger: Cập nhật SoTienDichVu = SUM(ThanhTien) khi THÊM MỚI chi tiết',
     prompt:
       'Số tiền của các dịch vụ đã sử dụng (SoTienDichVu) trong phiếu tính tiền (PHIEUTINHTIEN) được tính bằng tổng thành tiền của các chi tiết sử dụng dịch vụ (ThanhTien) của phiếu tính tiền đó. Hãy viết Trigger cho thao tác THÊM MỚI một chi tiết sử dụng dịch vụ.',
-    starterSql: `CREATE TRIGGER TRG_CapNhatSoTienDV_Insert\nON CHITIETTTDV\nFOR INSERT\nAS\nBEGIN\n    -- Cập nhật cột SoTienDichVu của bảng PHIEUTINHTIEN cho các MaPTT vừa thêm\nEND;`,
+    starterSql: '',
     solutionSql: `CREATE TRIGGER TRG_CapNhatSoTienDV_Insert
 ON CHITIETTTDV
 FOR INSERT
@@ -885,7 +885,7 @@ END;`,
     title: 'Trigger: Cập nhật SoTienDichVu = SUM(ThanhTien) khi XÓA chi tiết',
     prompt:
       'Số tiền của các dịch vụ đã sử dụng (SoTienDichVu) trong phiếu tính tiền (PHIEUTINHTIEN) được tính bằng tổng thành tiền của các chi tiết sử dụng dịch vụ (ThanhTien) của phiếu tính tiền đó. Hãy viết Trigger cho thao tác XÓA một chi tiết sử dụng dịch vụ.',
-    starterSql: `CREATE TRIGGER TRG_CapNhatSoTienDV_Delete\nON CHITIETTTDV\nFOR DELETE\nAS\nBEGIN\n    -- Cập nhật SoTienDichVu dựa trên các MaPTT trong bảng deleted\nEND;`,
+    starterSql: '',
     solutionSql: `CREATE TRIGGER TRG_CapNhatSoTienDV_Delete
 ON CHITIETTTDV
 FOR DELETE
@@ -929,7 +929,7 @@ END;`,
     title: 'Trigger: Cập nhật TriGiaDT = SUM(ThanhTien) khi THÊM MỚI chi tiết đơn thuốc',
     prompt:
       'Trị giá của đơn thuốc (TriGiaDT trong bảng DONTHUOC) được tính bằng tổng thành tiền (ThanhTien) của các chi tiết thuộc đơn thuốc đó (CHITIETDT). Hãy viết Trigger cho thao tác THÊM MỚI một chi tiết đơn thuốc.',
-    starterSql: `CREATE TRIGGER TRG_CHITIETDT_Insert\nON CHITIETDT\nFOR INSERT\nAS\nBEGIN\n    -- Cập nhật TriGiaDT trên bảng DONTHUOC\nEND;`,
+    starterSql: '',
     solutionSql: `CREATE TRIGGER TRG_CHITIETDT_Insert
 ON CHITIETDT
 FOR INSERT
@@ -966,7 +966,7 @@ END;`,
     title: 'Trigger: Cập nhật TriGiaDT = SUM(ThanhTien) khi XÓA chi tiết đơn thuốc',
     prompt:
       'Trị giá của đơn thuốc (TriGiaDT trong bảng DONTHUOC) được tính bằng tổng thành tiền (ThanhTien) của các chi tiết thuộc đơn thuốc đó (CHITIETDT). Hãy viết Trigger cho thao tác XÓA một chi tiết đơn thuốc.',
-    starterSql: `CREATE TRIGGER TRG_CHITIETDT_Delete\nON CHITIETDT\nFOR DELETE\nAS\nBEGIN\n    -- Cập nhật TriGiaDT trên bảng DONTHUOC khi xóa chi tiết\nEND;`,
+    starterSql: '',
     solutionSql: `CREATE TRIGGER TRG_CHITIETDT_Delete
 ON CHITIETDT
 FOR DELETE
