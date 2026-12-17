@@ -4,13 +4,7 @@
 
 ## Cách khởi chạy nhanh (Không cần cài Node.js hay SQL Server)
 
-- **Cách 1 (1-Click trên Windows):** Nhấp đúp vào file `start.bat`.
-- **Cách 2 (Dòng lệnh):**
-  ```powershell
-  cd C:\Users\Qui\.gemini\antigravity\scratch\uit-sql-practice
-  python -m http.server 5173
-  ```
-  Sau đó mở trình duyệt tại địa chỉ `http://localhost:5173`.
+Nhấp đúp vào file `start.bat`. 
 
 ## Tính năng nổi bật
 

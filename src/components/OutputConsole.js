@@ -52,6 +52,64 @@ function ResultDataGrid({ table, maxHeight = 'max-h-56' }) {
   `;
 }
 
+function CounterexampleCard({ ce }) {
+  if (!ce) return null;
+  return html`
+    <div className="p-3.5 rounded-xl border border-amber-500/40 bg-amber-500/5 dark:bg-amber-950/20 space-y-2.5">
+      <div className="flex items-center justify-between gap-2 flex-wrap">
+        <div className="text-xs font-bold text-amber-700 dark:text-amber-300 flex items-center gap-1.5">
+          <span>🔍 ${ce.title || 'Phản ví dụ tìm được'}</span>
+        </div>
+        ${ce.focus &&
+        html`
+          <span className="px-2 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 font-mono text-[11px]">
+            ${ce.focus}
+          </span>
+        `}
+      </div>
+
+      ${ce.sql &&
+      html`
+        <div>
+          <div className="text-[10px] uppercase tracking-wider font-semibold text-slate-400 mb-1">
+            Tình huống thử nghiệm (SQL Probe / Mutation)
+          </div>
+          <pre className="p-2.5 rounded-lg bg-slate-900 text-slate-100 font-mono text-[11px] overflow-x-auto whitespace-pre-wrap leading-relaxed">
+            ${ce.sql}
+          </pre>
+        </div>
+      `}
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+        <div className="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/25">
+          <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-0.5">
+            Hành vi Đáp án chuẩn
+          </div>
+          <div className="font-mono text-[11px] text-emerald-800 dark:text-emerald-200">
+            ${ce.oracleBehavior}
+          </div>
+        </div>
+
+        <div className="p-2.5 rounded-lg bg-rose-500/10 border border-rose-500/25">
+          <div className="text-[10px] font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400 mb-0.5">
+            Hành vi Code của bạn
+          </div>
+          <div className="font-mono text-[11px] text-rose-800 dark:text-rose-200">
+            ${ce.userBehavior}
+          </div>
+        </div>
+      </div>
+
+      ${ce.explanation &&
+      html`
+        <div className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed pt-1 border-t border-amber-500/20">
+          💡 <b>Chẩn đoán:</b> ${ce.explanation}
+        </div>
+      `}
+    </div>
+  `;
+}
+
 export function OutputConsole({ mode, runOutput, gradeReport, isBusy, onNextQuestion }) {
   const [selectedTestIdx, setSelectedTestIdx] = useState(0);
   const [showTranspiled, setShowTranspiled] = useState(false);
@@ -60,20 +118,19 @@ export function OutputConsole({ mode, runOutput, gradeReport, isBusy, onNextQues
     return html`
       <div className="h-full flex items-center justify-center gap-2.5 text-xs text-slate-400">
         <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
-        <span>Đang thực thi trên SQLite WebAssembly...</span>
+        <span>Đang chạy đối chiếu hành vi trên Sandbox Worker...</span>
       </div>
     `;
   }
 
-  // Idle initial state
   if (!mode) {
     return html`
       <div className="h-full flex flex-col items-center justify-center text-center p-6 text-xs text-slate-400">
         <div className="text-sm font-medium text-slate-500 dark:text-slate-300 mb-1">
-          Bảng Kết quả & Chấm điểm Tự động
+          Máy chấm Vi sai Hành vi & Tự sinh Tình huống (Differential Judge)
         </div>
         <div>
-          Nhấn <kbd className="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono text-[11px]">Ctrl + Enter</kbd> để <b>Chạy thử</b> câu lệnh trên dữ liệu mẫu, hoặc <kbd className="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono text-[11px]">Ctrl + Shift + Enter</kbd> để <b>Nộp chấm bài</b>.
+          Nhấn <kbd className="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono text-[11px]">Ctrl + Enter</kbd> để <b>Chạy thử</b> trên dữ liệu mẫu, hoặc <kbd className="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono text-[11px]">Ctrl + Shift + Enter</kbd> để <b>Nộp chấm đối chiếu</b>.
         </div>
       </div>
     `;
@@ -131,7 +188,7 @@ export function OutputConsole({ mode, runOutput, gradeReport, isBusy, onNextQues
           : runOutput.results.length === 0
           ? html`
               <div className="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/25 text-xs text-emerald-700 dark:text-emerald-300">
-                Câu lệnh thực thi thành công (0 dòng trả về hoặc đây là câu lệnh DDL / DML / Trigger. Hãy bấm <b>Nộp bài</b> để hệ thống chạy bộ Test Cases chấm điểm!).
+                Câu lệnh thực thi thành công (0 dòng trả về hoặc đây là câu lệnh DDL / CHECK / Trigger. Hãy bấm <b>Nộp bài</b> để máy chấm tự sinh tình huống đối chiếu hành vi!).
               </div>
             `
           : runOutput.results.map(
@@ -144,8 +201,12 @@ export function OutputConsole({ mode, runOutput, gradeReport, isBusy, onNextQues
   // Mode 2: Grade Report ("Nộp bài")
   if (mode === 'grade' && gradeReport) {
     const tests = gradeReport.testResults || [];
-    const safeIdx = Math.min(selectedTestIdx, Math.max(0, tests.length - 1));
-    const activeTest = tests[safeIdx];
+    const defaultFailedIdx = tests.findIndex((t) => !t.passed);
+    const effectiveIdx =
+      !gradeReport.passed && defaultFailedIdx !== -1 && selectedTestIdx === 0
+        ? defaultFailedIdx
+        : Math.min(selectedTestIdx, Math.max(0, tests.length - 1));
+    const activeTest = tests[effectiveIdx];
 
     return html`
       <div className="h-full overflow-y-auto p-3.5 space-y-3">
@@ -159,7 +220,7 @@ export function OutputConsole({ mode, runOutput, gradeReport, isBusy, onNextQues
         >
           <div>
             <div className="flex items-center gap-2 font-bold text-sm">
-              <span>${gradeReport.passed ? '🎉 Accepted — Chính xác hoàn toàn!' : `❌ ${gradeReport.status}`}</span>
+              <span>${gradeReport.passed ? '🎉 Accepted — Tương đương hành vi hoàn toàn!' : `❌ ${gradeReport.status}`}</span>
             </div>
             <div className="text-xs mt-0.5 opacity-90">${gradeReport.summary}</div>
           </div>
@@ -176,6 +237,11 @@ export function OutputConsole({ mode, runOutput, gradeReport, isBusy, onNextQues
           `}
         </div>
 
+        <!-- Counterexample Spotlight Card -->
+        ${!gradeReport.passed &&
+        gradeReport.counterexample &&
+        html`<${CounterexampleCard} ce=${gradeReport.counterexample} />`}
+
         <!-- Test Case Tabs / Checklist -->
         ${tests.length > 0 &&
         html`
@@ -187,7 +253,7 @@ export function OutputConsole({ mode, runOutput, gradeReport, isBusy, onNextQues
                     key=${idx}
                     onClick=${() => setSelectedTestIdx(idx)}
                     className=${`px-2.5 py-1 rounded-lg text-xs font-medium border transition flex items-center gap-1.5 ${
-                      safeIdx === idx
+                      effectiveIdx === idx
                         ? t.passed
                           ? 'bg-emerald-600 text-white border-emerald-600'
                           : 'bg-rose-600 text-white border-rose-600'
@@ -206,7 +272,7 @@ export function OutputConsole({ mode, runOutput, gradeReport, isBusy, onNextQues
             ${activeTest &&
             html`
               <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 space-y-2.5">
-                <div className="text-xs flex items-center justify-between">
+                <div className="text-xs flex items-center justify-between flex-wrap gap-2">
                   <span className="font-semibold text-slate-700 dark:text-slate-200">${activeTest.name}</span>
                   <span className=${`text-xs font-medium ${activeTest.passed ? 'text-emerald-500' : 'text-rose-400'}`}>
                     ${activeTest.reason}

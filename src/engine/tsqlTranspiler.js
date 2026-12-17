@@ -514,32 +514,54 @@ export function mergeAlterTableConstraints(maskedSql) {
  * into SQLite-compatible UPDATE syntax.
  */
 export function transformUpdateFrom(maskedSql) {
-  // Handle simple UPDATE alias SET alias.col = expr FROM TableName alias JOIN/WHERE ...
-  const updRegex =
-    /\bUPDATE\s+([A-Za-z_][A-Za-z0-9_]*)\s+SET\s+([\s\S]+?)\s+FROM\s+([A-Za-z_][A-Za-z0-9_]*)(?:\s+(?:AS\s+)?([A-Za-z_][A-Za-z0-9_]*))?\s+((?:(?:INNER\s+|LEFT\s+)?JOIN\s+[\s\S]+?))?(?:\s+WHERE\s+([\s\S]+?))?(?=;|$)/gi;
+  return maskedSql
+    .split(';')
+    .map((stmt) => {
+      const updRegex =
+        /^(\s*UPDATE\s+)([A-Za-z_][A-Za-z0-9_]*)\s+SET\s+([\s\S]+?)\s+FROM\s+([A-Za-z_][A-Za-z0-9_]*)(?:\s+(?:AS\s+)?([A-Za-z_][A-Za-z0-9_]*))?(?:\s+((?:INNER\s+|LEFT\s+)?JOIN\s+[\s\S]+?))?(?:\s+WHERE\s+([\s\S]+))?$/i;
+      const m = stmt.match(updRegex);
+      if (!m) return stmt;
+      const [, leadingUpdate, target, setClause, fromTable, fromAlias, joins, whereClause] = m;
 
-  return maskedSql.replace(updRegex, (full, target, setClause, fromTable, fromAlias, joins, whereClause) => {
-    const alias = fromAlias || fromTable;
-    if (target.toUpperCase() !== alias.toUpperCase() && target.toUpperCase() !== fromTable.toUpperCase()) {
-      return full;
-    }
-    // SQLite 3.33+ supports UPDATE TableName AS alias SET col = expr FROM OtherJoinedTable WHERE ...
-    // Strip target prefix from LHS of SET: e.g. `SET p.SoTienDichVu = ...` -> `SET SoTienDichVu = ...`
-    const cleanSet = setClause.replace(new RegExp(`\\b${target}\\.([A-Za-z_][A-Za-z0-9_]*)\\s*=`, 'gi'), '$1 =');
-    if (!joins) {
-      const w = whereClause ? ` WHERE ${whereClause}` : '';
-      return `UPDATE ${fromTable} AS ${alias} SET ${cleanSet}${w}`;
-    }
-    // Convert first JOIN into FROM <OtherTable> WHERE <onCond> AND (<whereClause>)
-    const jm = joins.trim().match(/^(?:INNER\s+)?JOIN\s+([A-Za-z_][A-Za-z0-9_]*(?:\s+(?:AS\s+)?[A-Za-z_][A-Za-z0-9_]*)?)\s+ON\s+([\s\S]+)$/i);
-    if (jm && !/\bJOIN\b/i.test(jm[2])) {
-      const otherTbl = jm[1];
-      const onCond = jm[2].trim();
-      const combinedWhere = whereClause ? `(${onCond}) AND (${whereClause})` : onCond;
-      return `UPDATE ${fromTable} AS ${alias} SET ${cleanSet} FROM ${otherTbl} WHERE ${combinedWhere}`;
-    }
-    return full;
-  });
+      // Ensure FROM was at parenthesis depth 0 (not inside a scalar subquery in SET!)
+      let depth = 0;
+      for (let i = 0; i < setClause.length; i++) {
+        if (setClause[i] === '(') depth++;
+        else if (setClause[i] === ')') depth--;
+      }
+      if (depth !== 0) return stmt;
+
+      const alias = fromAlias || fromTable;
+      if (
+        target.toUpperCase() !== alias.toUpperCase() &&
+        target.toUpperCase() !== fromTable.toUpperCase()
+      ) {
+        return stmt;
+      }
+
+      const leadingWs = leadingUpdate.match(/^\s*/)?.[0] || '';
+      const cleanSet = setClause.replace(
+        new RegExp(`\\b${target}\\.([A-Za-z_][A-Za-z0-9_]*)\\s*=`, 'gi'),
+        '$1 ='
+      );
+      if (!joins) {
+        const w = whereClause ? ` WHERE ${whereClause}` : '';
+        return `${leadingWs}UPDATE ${fromTable} AS ${alias} SET ${cleanSet}${w}`;
+      }
+      const jm = joins
+        .trim()
+        .match(
+          /^(?:INNER\s+)?JOIN\s+([A-Za-z_][A-Za-z0-9_]*(?:\s+(?:AS\s+)?[A-Za-z_][A-Za-z0-9_]*)?)\s+ON\s+([\s\S]+)$/i
+        );
+      if (jm && !/\bJOIN\b/i.test(jm[2])) {
+        const otherTbl = jm[1];
+        const onCond = jm[2].trim();
+        const combinedWhere = whereClause ? `(${onCond}) AND (${whereClause})` : onCond;
+        return `${leadingWs}UPDATE ${fromTable} AS ${alias} SET ${cleanSet} FROM ${otherTbl} WHERE ${combinedWhere}`;
+      }
+      return stmt;
+    })
+    .join(';');
 }
 
 /**
